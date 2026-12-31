@@ -228,8 +228,10 @@ int printmem()
 {
     mach_msg_type_number_t count;
     vm_statistics64_data_t vmstat;
-    uint64_t active;
+    uint64_t app;
     uint64_t compressed;
+    uint64_t internal;
+    uint64_t purgeable;
     uint64_t wired;
     uint64_t used;
     uint64_t total;
@@ -252,10 +254,17 @@ int printmem()
         return (1);
     }
 
-    active = (uint64_t)vmstat.active_count * (uint64_t)page_size;
+    /*
+     * Approximate Activity Monitor's "Memory Used": app memory (anonymous
+     * pages, minus those the system may purge) + wired + compressed.
+     */
+    internal = vmstat.internal_page_count;
+    purgeable = vmstat.purgeable_count;
+    app = internal > purgeable ? internal - purgeable : 0;
+    app *= (uint64_t)page_size;
     compressed = (uint64_t)vmstat.compressor_page_count * (uint64_t)page_size;
     wired = (uint64_t)vmstat.wire_count * (uint64_t)page_size;
-    used = active + compressed + wired;
+    used = app + compressed + wired;
 
     printf("%lluM / ", used / 1024 / 1024);
     printf("%lluM", total / 1024 / 1024);
