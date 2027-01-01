@@ -85,4 +85,5 @@ preserve the same spirit and terminal layout while using macOS system APIs.
 
 ## License
 
-BSD 2-Clause. See [LICENSE](LICENSE).
+BSD 3-Clause. Portions from the original `bsdinfo` by Jakub Szafranski remain
+under BSD 2-Clause. See [LICENSE](LICENSE) for both.
