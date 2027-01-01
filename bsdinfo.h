@@ -1,7 +1,9 @@
 /*
  * bsdinfo-macos 1.0.2
  * macOS port copyright (c) 2026-2027 Xodice.
- * The port is licensed under the same BSD 2-Clause terms as the original, below.
+ * SPDX-License-Identifier: BSD-3-Clause AND BSD-2-Clause
+ * The port is licensed under BSD 3-Clause; see LICENSE.
+ * Portions from the original bsdinfo remain under the BSD 2-Clause notice below.
  */
 
 /*-
