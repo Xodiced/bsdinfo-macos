@@ -1,6 +1,6 @@
 /*
  * bsdinfo-macos 1.0.2
- * macOS port copyright (c) 2026 Xodice.
+ * macOS port copyright (c) 2026-2027 Xodice.
  */
 
 /*-
